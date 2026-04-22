@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireless Security Audit &amp; WEP/WPA Decryption — INS Mini Project</title>
+    <meta name="description" content="Interactive demonstration of wireless security auditing, WEP vulnerabilities, and WPA/WPA2 cracking methodologies for Information & Network Security.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Particle Background -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">
+            <div class="nav-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 20h.01"/>
+                    <path d="M8.5 16.5a5 5 0 0 1 7 0"/>
+                    <path d="M5 12.5a10 10 0 0 1 14 0"/>
+                    <path d="M1.5 8.5a15 15 0 0 1 21 0"/>
+                </svg>
+            </div>
+            <span>WirelessAudit<span class="accent">Pro</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="#hero" class="nav-link active" data-section="hero">Home</a>
+            <a href="#overview" class="nav-link" data-section="overview">Overview</a>
+            <a href="#wep" class="nav-link" data-section="wep">WEP</a>
+            <a href="#wpa" class="nav-link" data-section="wpa">WPA</a>
+            <a href="#scanner" class="nav-link" data-section="scanner">Scanner</a>
+            <a href="#attack" class="nav-link" data-section="attack">Attack Sim</a>
+            <a href="#tools" class="nav-link" data-section="tools">Tools</a>
+        </div>
+        <button class="nav-toggle" id="navToggle">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Information & Network Security — Mini Project</div>
+            <h1 class="hero-title">
+                Wireless Security<br>
+                <span class="gradient-text">Audit & Decryption</span>
+            </h1>
+            <p class="hero-subtitle">
+                An interactive demonstration of wireless network vulnerabilities, 
+                WEP/WPA cracking methodologies, and professional audit techniques.
+            </p>
+            <div class="hero-actions">
+                <a href="#overview" class="btn btn-primary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                    Start Exploration
+                </a>
+                <a href="#scanner" class="btn btn-secondary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h.01"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.5a10 10 0 0 1 14 0"/></svg>
+                    Live Scanner
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-value" data-target="73">0</span><span class="stat-suffix">%</span>
+                    <span class="stat-label">Networks use WPA2</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" data-target="3">0</span><span class="stat-suffix">min</span>
+                    <span class="stat-label">WEP crack time</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" data-target="5">0</span>
+                    <span class="stat-label">Attack vectors</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="radar-container">
+                <div class="radar">
+                    <div class="radar-sweep"></div>
+                    <div class="radar-ring ring-1"></div>
+                    <div class="radar-ring ring-2"></div>
+                    <div class="radar-ring ring-3"></div>
+                    <div class="radar-dot dot-1"></div>
+                    <div class="radar-dot dot-2"></div>
+                    <div class="radar-dot dot-3"></div>
+                    <div class="radar-dot dot-4"></div>
+                    <div class="radar-dot dot-5"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section class="section" id="overview">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">01 — Understanding</span>
+                <h2 class="section-title">Wireless Security <span class="gradient-text">Fundamentals</span></h2>
+                <p class="section-desc">Understanding the evolution of wireless security protocols and their vulnerabilities</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item" data-year="1999">
+                    <div class="timeline-card glass-card">
+                        <div class="protocol-badge wep-badge">WEP</div>
+                        <h3>Wired Equivalent Privacy</h3>
+                        <p>First wireless security protocol. Uses RC4 stream cipher with 24-bit Initialization Vector (IV). Deprecated due to critical vulnerabilities.</p>
+                        <div class="security-meter">
+                            <div class="meter-fill" style="width: 15%;" data-level="Very Weak"></div>
+                        </div>
+                        <ul class="vuln-list">
+                            <li>Small IV space (2²⁴ = ~16M)</li>
+                            <li>IV reuse leads to key recovery</li>
+                            <li>No replay protection</li>
+                            <li>CRC-32 integrity check is linear</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item" data-year="2003">
+                    <div class="timeline-card glass-card">
+                        <div class="protocol-badge wpa-badge">WPA</div>
+                        <h3>Wi-Fi Protected Access</h3>
+                        <p>Interim solution using TKIP (Temporal Key Integrity Protocol). Improved IV handling and per-packet key mixing.</p>
+                        <div class="security-meter">
+                            <div class="meter-fill" style="width: 50%;" data-level="Moderate"></div>
+                        </div>
+                        <ul class="vuln-list">
+                            <li>TKIP still uses RC4 internally</li>
+                            <li>Vulnerable to dictionary attacks</li>
+                            <li>MICHAEL MIC can be exploited</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item" data-year="2004">
+                    <div class="timeline-card glass-card">
+                        <div class="protocol-badge wpa2-badge">WPA2</div>
+                        <h3>WPA2 (IEEE 802.11i)</h3>
+                        <p>Uses AES-CCMP for encryption. 4-way handshake for key exchange. Current standard for most networks.</p>
+                        <div class="security-meter">
+                            <div class="meter-fill" style="width: 80%;" data-level="Strong"></div>
+                        </div>
+                        <ul class="vuln-list">
+                            <li>KRACK attack (Key Reinstallation)</li>
+                            <li>Weak PSK still dictionary-vulnerable</li>
+                            <li>PMKID attack (offline, clientless)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item" data-year="2018">
+                    <div class="timeline-card glass-card">
+                        <div class="protocol-badge wpa3-badge">WPA3</div>
+                        <h3>WPA3 (SAE)</h3>
+                        <p>Simultaneous Authentication of Equals (SAE/Dragonfly). Forward secrecy and protection against offline dictionary attacks.</p>
+                        <div class="security-meter">
+                            <div class="meter-fill" style="width: 95%;" data-level="Very Strong"></div>
+                        </div>
+                        <ul class="vuln-list">
+                            <li>Dragonblood side-channel attacks</li>
+                            <li>Transition mode downgrade attacks</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Encryption Comparison -->
+            <div class="comparison-table glass-card">
+                <h3 class="table-title">Protocol Comparison Matrix</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th><span class="badge-sm wep-badge">WEP</span></th>
+                                <th><span class="badge-sm wpa-badge">WPA</span></th>
+                                <th><span class="badge-sm wpa2-badge">WPA2</span></th>
+                                <th><span class="badge-sm wpa3-badge">WPA3</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Encryption</td>
+                                <td>RC4</td>
+                                <td>RC4 + TKIP</td>
+                                <td>AES-CCMP</td>
+                                <td>AES-GCMP-256</td>
+                            </tr>
+                            <tr>
+                                <td>Key Size</td>
+                                <td>40/104 bit</td>
+                                <td>128 bit</td>
+                                <td>128 bit</td>
+                                <td>192/256 bit</td>
+                            </tr>
+                            <tr>
+                                <td>IV Size</td>
+                                <td>24 bit</td>
+                                <td>48 bit</td>
+                                <td>48 bit</td>
+                                <td>N/A (SAE)</td>
+                            </tr>
+                            <tr>
+                                <td>Integrity</td>
+                                <td>CRC-32</td>
+                                <td>MICHAEL</td>
+                                <td>CCMP (CBC-MAC)</td>
+                                <td>GCMP</td>
+                            </tr>
+                            <tr>
+                                <td>Auth Method</td>
+                                <td>Open/Shared Key</td>
+                                <td>PSK / 802.1X</td>
+                                <td>PSK / 802.1X</td>
+                                <td>SAE / 802.1X</td>
+                            </tr>
+                            <tr>
+                                <td>Crack Difficulty</td>
+                                <td class="danger">Minutes</td>
+                                <td class="warning">Hours</td>
+                                <td class="caution">Days–Years</td>
+                                <td class="safe">Extremely Hard</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WEP Section -->
+    <section class="section section-dark" id="wep">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">02 — WEP Cracking</span>
+                <h2 class="section-title">Breaking <span class="gradient-text">WEP Encryption</span></h2>
+                <p class="section-desc">Understanding the RC4 stream cipher weakness and IV collision attack</p>
+            </div>
+
+            <!-- WEP Architecture Diagram -->
+            <div class="architecture glass-card">
+                <h3>WEP Encryption Process</h3>
+                <div class="wep-flow">
+                    <div class="flow-step">
+                        <div class="flow-icon">📝</div>
+                        <div class="flow-label">Plaintext</div>
+                        <div class="flow-detail">Original data frame</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="flow-icon">🔢</div>
+                        <div class="flow-label">CRC-32</div>
+                        <div class="flow-detail">Integrity Check Value</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step highlight-step">
+                        <div class="flow-icon">🔑</div>
+                        <div class="flow-label">IV + Key</div>
+                        <div class="flow-detail">24-bit IV || WEP Key</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="flow-icon">⚙️</div>
+                        <div class="flow-label">RC4 PRGA</div>
+                        <div class="flow-detail">Keystream generation</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="flow-icon">⊕</div>
+                        <div class="flow-label">XOR</div>
+                        <div class="flow-detail">Plaintext ⊕ Keystream</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="flow-icon">🔒</div>
+                        <div class="flow-label">Ciphertext</div>
+                        <div class="flow-detail">IV + Encrypted data</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEP Simulation -->
+            <div class="sim-panel glass-card">
+                <div class="sim-header">
+                    <h3>🔓 WEP IV Collision Simulator</h3>
+                    <p>Watch how collecting enough IVs leads to key recovery via the FMS/PTW attack</p>
+                </div>
+                <div class="sim-controls">
+                    <div class="control-group">
+                        <label>WEP Key (hex):</label>
+                        <input type="text" id="wepKey" value="AB:CD:EF:12:34" class="sim-input" readonly>
+                    </div>
+                    <div class="control-group">
+                        <label>Key Length:</label>
+                        <select id="wepKeyLen" class="sim-select">
+                            <option value="64">64-bit (40-bit key + 24-bit IV)</option>
+                            <option value="128" selected>128-bit (104-bit key + 24-bit IV)</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="startWepSim" onclick="startWepSimulation()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        Start IV Collection
+                    </button>
+                </div>
+                <div class="sim-display">
+                    <div class="sim-metric">
+                        <div class="metric-label">IVs Collected</div>
+                        <div class="metric-value" id="ivCount">0</div>
+                        <div class="metric-bar"><div class="metric-fill" id="ivBar" style="width:0%"></div></div>
+                        <div class="metric-target">Target: ~85,000 (PTW Attack)</div>
+                    </div>
+                    <div class="sim-metric">
+                        <div class="metric-label">Weak IVs Found</div>
+                        <div class="metric-value" id="weakIvCount">0</div>
+                        <div class="metric-bar weak-bar"><div class="metric-fill" id="weakIvBar" style="width:0%"></div></div>
+                        <div class="metric-target">FMS Weak IV patterns detected</div>
+                    </div>
+                    <div class="sim-metric">
+                        <div class="metric-label">Key Bytes Recovered</div>
+                        <div class="metric-value" id="keyBytesRecovered">_ _ : _ _ : _ _ : _ _ : _ _</div>
+                        <div class="key-bytes" id="keyBytesDisplay">
+                            <span class="key-byte pending">??</span>
+                            <span class="key-byte pending">??</span>
+                            <span class="key-byte pending">??</span>
+                            <span class="key-byte pending">??</span>
+                            <span class="key-byte pending">??</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="sim-terminal" id="wepTerminal">
+                    <div class="terminal-header">
+                        <span class="terminal-dot red"></span>
+                        <span class="terminal-dot yellow"></span>
+                        <span class="terminal-dot green"></span>
+                        <span class="terminal-title">aircrack-ng simulation</span>
+                    </div>
+                    <div class="terminal-body" id="wepTerminalBody">
+                        <div class="term-line">$ <span class="cmd">Ready to simulate WEP cracking...</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WPA Section -->
+    <section class="section" id="wpa">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">03 — WPA/WPA2 Cracking</span>
+                <h2 class="section-title">Attacking <span class="gradient-text">WPA/WPA2</span></h2>
+                <p class="section-desc">4-way handshake capture and dictionary/brute-force attacks</p>
+            </div>
+
+            <!-- 4-Way Handshake Diagram -->
+            <div class="handshake-diagram glass-card">
+                <h3>WPA2 4-Way Handshake</h3>
+                <div class="handshake-visual">
+                    <div class="hs-entity">
+                        <div class="entity-icon">📱</div>
+                        <div class="entity-label">Client (Supplicant)</div>
+                    </div>
+                    <div class="hs-messages">
+                        <div class="hs-msg msg-1" id="hsMsg1">
+                            <div class="msg-arrow right">→</div>
+                            <div class="msg-content">
+                                <strong>Message 1:</strong> ANonce<br>
+                                <small>AP sends random nonce</small>
+                            </div>
+                        </div>
+                        <div class="hs-msg msg-2" id="hsMsg2">
+                            <div class="msg-arrow left">←</div>
+                            <div class="msg-content">
+                                <strong>Message 2:</strong> SNonce + MIC<br>
+                                <small>Client sends nonce + proof of PTK</small>
+                            </div>
+                        </div>
+                        <div class="hs-msg msg-3" id="hsMsg3">
+                            <div class="msg-arrow right">→</div>
+                            <div class="msg-content">
+                                <strong>Message 3:</strong> GTK + MIC<br>
+                                <small>AP confirms + sends Group Key</small>
+                            </div>
+                        </div>
+                        <div class="hs-msg msg-4" id="hsMsg4">
+                            <div class="msg-arrow left">←</div>
+                            <div class="msg-content">
+                                <strong>Message 4:</strong> ACK<br>
+                                <small>Client confirms installation</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hs-entity">
+                        <div class="entity-icon">📡</div>
+                        <div class="entity-label">Access Point (Authenticator)</div>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" onclick="animateHandshake()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Animate Handshake
+                </button>
+
+                <!-- Key Derivation -->
+                <div class="key-derivation">
+                    <h4>Key Derivation Function</h4>
+                    <div class="derivation-flow">
+                        <div class="deriv-input">
+                            <span class="deriv-item">PSK (Password)</span>
+                            <span class="deriv-item">SSID</span>
+                        </div>
+                        <div class="deriv-arrow">↓ PBKDF2-SHA1 (4096 iterations)</div>
+                        <div class="deriv-output">PMK (Pairwise Master Key)</div>
+                        <div class="deriv-plus">+</div>
+                        <div class="deriv-input">
+                            <span class="deriv-item">ANonce</span>
+                            <span class="deriv-item">SNonce</span>
+                            <span class="deriv-item">AP MAC</span>
+                            <span class="deriv-item">Client MAC</span>
+                        </div>
+                        <div class="deriv-arrow">↓ PRF-512</div>
+                        <div class="deriv-output highlight-output">PTK (Pairwise Transient Key)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WPA Attack Simulation -->
+            <div class="sim-panel glass-card">
+                <div class="sim-header">
+                    <h3>🔐 WPA2 Dictionary Attack Simulator</h3>
+                    <p>Simulates capturing a 4-way handshake and running a dictionary attack</p>
+                </div>
+                <div class="sim-controls">
+                    <div class="control-group">
+                        <label>Target SSID:</label>
+                        <input type="text" id="wpaSSID" value="DemoNetwork" class="sim-input">
+                    </div>
+                    <div class="control-group">
+                        <label>Target Password (hidden in real scenario):</label>
+                        <select id="wpaPassword" class="sim-select">
+                            <option value="password123">Weak: password123</option>
+                            <option value="Summer2024!">Medium: Summer2024!</option>
+                            <option value="X#9kL$mN2pQ!vR7w">Strong: X#9kL$mN2pQ!vR7w</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>Attack Method:</label>
+                        <select id="wpaAttack" class="sim-select">
+                            <option value="dictionary">Dictionary Attack</option>
+                            <option value="bruteforce">Brute Force (4-digit PIN)</option>
+                            <option value="pmkid">PMKID Attack (Clientless)</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="startWpaSim" onclick="startWpaSimulation()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        Launch Attack
+                    </button>
+                </div>
+                <div class="sim-display">
+                    <div class="sim-metric">
+                        <div class="metric-label">Handshake Status</div>
+                        <div class="metric-value status-indicator" id="hsStatus">⏳ Waiting</div>
+                    </div>
+                    <div class="sim-metric">
+                        <div class="metric-label">Passwords Tested</div>
+                        <div class="metric-value" id="pwdCount">0</div>
+                        <div class="metric-bar"><div class="metric-fill" id="pwdBar" style="width:0%"></div></div>
+                    </div>
+                    <div class="sim-metric">
+                        <div class="metric-label">Current Password</div>
+                        <div class="metric-value mono" id="currentPwd">—</div>
+                    </div>
+                    <div class="sim-metric">
+                        <div class="metric-label">Speed</div>
+                        <div class="metric-value" id="pwdSpeed">0 keys/sec</div>
+                    </div>
+                </div>
+                <div class="sim-terminal" id="wpaTerminal">
+                    <div class="terminal-header">
+                        <span class="terminal-dot red"></span>
+                        <span class="terminal-dot yellow"></span>
+                        <span class="terminal-dot green"></span>
+                        <span class="terminal-title">hashcat / aircrack-ng simulation</span>
+                    </div>
+                    <div class="terminal-body" id="wpaTerminalBody">
+                        <div class="term-line">$ <span class="cmd">Ready to simulate WPA2 cracking...</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Network Scanner Section -->
+    <section class="section section-dark" id="scanner">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">04 — Reconnaissance</span>
+                <h2 class="section-title">Wireless Network <span class="gradient-text">Scanner</span></h2>
+                <p class="section-desc">Simulated airodump-ng output showing nearby access points and clients</p>
+            </div>
+
+            <div class="scanner-panel glass-card">
+                <div class="scanner-toolbar">
+                    <div class="scanner-status">
+                        <span class="pulse-dot"></span>
+                        <span id="scannerStatus">Ready</span>
+                    </div>
+                    <div class="scanner-info">
+                        <span>Interface: <strong>wlan0mon</strong></span>
+                        <span>Channel: <strong id="scanChannel">—</strong></span>
+                        <span>Elapsed: <strong id="scanTime">00:00</strong></span>
+                    </div>
+                    <button class="btn btn-primary btn-sm" onclick="startScan()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        Start Scan
+                    </button>
+                </div>
+
+                <div class="scanner-results">
+                    <h4>Access Points (APs)</h4>
+                    <div class="table-wrapper">
+                        <table class="scanner-table" id="apTable">
+                            <thead>
+                                <tr>
+                                    <th>BSSID</th>
+                                    <th>PWR</th>
+                                    <th>Beacons</th>
+                                    <th>#Data</th>
+                                    <th>CH</th>
+                                    <th>ENC</th>
+                                    <th>CIPHER</th>
+                                    <th>AUTH</th>
+                                    <th>ESSID</th>
+                                </tr>
+                            </thead>
+                            <tbody id="apTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4 style="margin-top: 1.5rem;">Connected Clients</h4>
+                    <div class="table-wrapper">
+                        <table class="scanner-table" id="clientTable">
+                            <thead>
+                                <tr>
+                                    <th>Station MAC</th>
+                                    <th>PWR</th>
+                                    <th>Rate</th>
+                                    <th>Lost</th>
+                                    <th>Frames</th>
+                                    <th>Probes</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clientTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Attack Simulation Section -->
+    <section class="section" id="attack">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">05 — Attack Simulation</span>
+                <h2 class="section-title">Full Audit <span class="gradient-text">Workflow</span></h2>
+                <p class="section-desc">Step-by-step wireless penetration testing methodology</p>
+            </div>
+
+            <div class="attack-workflow">
+                <div class="workflow-step glass-card" id="step1">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>Monitor Mode</h3>
+                        <p>Switch wireless adapter to monitor mode to capture all traffic</p>
+                        <div class="code-block">
+                            <code>airmon-ng start wlan0</code>
+                        </div>
+                        <div class="step-status" id="step1Status">Pending</div>
+                    </div>
+                </div>
+                <div class="workflow-connector"></div>
+                <div class="workflow-step glass-card" id="step2">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>Network Discovery</h3>
+                        <p>Scan for wireless networks and identify targets</p>
+                        <div class="code-block">
+                            <code>airodump-ng wlan0mon</code>
+                        </div>
+                        <div class="step-status" id="step2Status">Pending</div>
+                    </div>
+                </div>
+                <div class="workflow-connector"></div>
+                <div class="workflow-step glass-card" id="step3">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>Target & Capture</h3>
+                        <p>Focus on target AP and capture traffic / handshake</p>
+                        <div class="code-block">
+                            <code>airodump-ng -c 6 --bssid AA:BB:CC:DD:EE:FF -w capture wlan0mon</code>
+                        </div>
+                        <div class="step-status" id="step3Status">Pending</div>
+                    </div>
+                </div>
+                <div class="workflow-connector"></div>
+                <div class="workflow-step glass-card" id="step4">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <h3>Deauthentication</h3>
+                        <p>Send deauth frames to force client reconnection (for handshake capture)</p>
+                        <div class="code-block">
+                            <code>aireplay-ng -0 5 -a AA:BB:CC:DD:EE:FF wlan0mon</code>
+                        </div>
+                        <div class="step-status" id="step4Status">Pending</div>
+                    </div>
+                </div>
+                <div class="workflow-connector"></div>
+                <div class="workflow-step glass-card" id="step5">
+                    <div class="step-number">05</div>
+                    <div class="step-content">
+                        <h3>Key Recovery</h3>
+                        <p>Crack the captured handshake using dictionary or brute force</p>
+                        <div class="code-block">
+                            <code>aircrack-ng -w wordlist.txt capture-01.cap</code>
+                        </div>
+                        <div class="step-status" id="step5Status">Pending</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top:2rem;">
+                <button class="btn btn-primary" onclick="runAuditWorkflow()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Run Full Audit Simulation
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section class="section section-dark" id="tools">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">06 — Tools & Defenses</span>
+                <h2 class="section-title">Audit Tools & <span class="gradient-text">Countermeasures</span></h2>
+                <p class="section-desc">Professional tools used in wireless security auditing and how to defend against attacks</p>
+            </div>
+
+            <div class="tools-grid">
+                <div class="tool-card glass-card">
+                    <div class="tool-icon">🛩️</div>
+                    <h3>Aircrack-ng Suite</h3>
+                    <p>Complete suite for monitoring, attacking, testing, and cracking Wi-Fi security. Includes airodump-ng, aireplay-ng, aircrack-ng.</p>
+                    <div class="tool-tags">
+                        <span class="tag">WEP</span><span class="tag">WPA</span><span class="tag">Monitoring</span>
+                    </div>
+                </div>
+                <div class="tool-card glass-card">
+                    <div class="tool-icon">🐉</div>
+                    <h3>Hashcat</h3>
+                    <p>World's fastest password recovery tool. GPU-accelerated, supports 300+ hash types including WPA/WPA2 PMKID.</p>
+                    <div class="tool-tags">
+                        <span class="tag">GPU</span><span class="tag">WPA2</span><span class="tag">Brute Force</span>
+                    </div>
+                </div>
+                <div class="tool-card glass-card">
+                    <div class="tool-icon">🦈</div>
+                    <h3>Wireshark</h3>
+                    <p>Network protocol analyzer for deep inspection of wireless frames, handshakes, and encrypted traffic patterns.</p>
+                    <div class="tool-tags">
+                        <span class="tag">Analysis</span><span class="tag">Protocol</span><span class="tag">Capture</span>
+                    </div>
+                </div>
+                <div class="tool-card glass-card">
+                    <div class="tool-icon">🎯</div>
+                    <h3>Wifite2</h3>
+                    <p>Automated wireless attack tool. Streamlines the process of capturing handshakes and cracking WEP/WPA keys.</p>
+                    <div class="tool-tags">
+                        <span class="tag">Automated</span><span class="tag">Python</span><span class="tag">All-in-one</span>
+                    </div>
+                </div>
+                <div class="tool-card glass-card">
+                    <div class="tool-icon">📡</div>
+                    <h3>Kismet</h3>
+                    <p>Wireless network detector, sniffer, and IDS. Passive scanning with support for Bluetooth, Zigbee, and Wi-Fi.</p>
+                    <div class="tool-tags">
+                        <span class="tag">IDS</span><span class="tag">Passive</span><span class="tag">Detection</span>
+                    </div>
+                </div>
+                <div class="tool-card glass-card">
+                    <div class="tool-icon">🐝</div>
+                    <h3>Bettercap</h3>
+                    <p>Swiss army knife for network attacks. Wi-Fi deauthentication, evil twin, and MITM capabilities in one framework.</p>
+                    <div class="tool-tags">
+                        <span class="tag">MITM</span><span class="tag">Evil Twin</span><span class="tag">Deauth</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Countermeasures -->
+            <div class="countermeasures glass-card">
+                <h3>🛡️ Defense & Countermeasures</h3>
+                <div class="defense-grid">
+                    <div class="defense-item">
+                        <div class="defense-icon good">✓</div>
+                        <div>
+                            <strong>Use WPA3-SAE</strong>
+                            <p>Upgrade to WPA3 for forward secrecy and resistance to offline dictionary attacks</p>
+                        </div>
+                    </div>
+                    <div class="defense-item">
+                        <div class="defense-icon good">✓</div>
+                        <div>
+                            <strong>Strong Passphrases</strong>
+                            <p>Use 15+ character passphrases with mixed case, numbers, and symbols</p>
+                        </div>
+                    </div>
+                    <div class="defense-item">
+                        <div class="defense-icon good">✓</div>
+                        <div>
+                            <strong>802.1X / RADIUS</strong>
+                            <p>Enterprise authentication eliminates PSK vulnerability entirely</p>
+                        </div>
+                    </div>
+                    <div class="defense-item">
+                        <div class="defense-icon good">✓</div>
+                        <div>
+                            <strong>WIDS/WIPS</strong>
+                            <p>Deploy Wireless Intrusion Detection/Prevention Systems to detect deauth attacks</p>
+                        </div>
+                    </div>
+                    <div class="defense-item">
+                        <div class="defense-icon bad">✗</div>
+                        <div>
+                            <strong>Never Use WEP</strong>
+                            <p>WEP is completely broken and can be cracked in minutes</p>
+                        </div>
+                    </div>
+                    <div class="defense-item">
+                        <div class="defense-icon bad">✗</div>
+                        <div>
+                            <strong>Avoid Common Passwords</strong>
+                            <p>Dictionary words, names, dates are cracked in seconds</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 20h.01"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.5a10 10 0 0 1 14 0"/>
+                    </svg>
+                    <span>WirelessAuditPro</span>
+                </div>
+                <p class="footer-disclaimer">
+                    ⚠️ <strong>Educational Purpose Only.</strong> Unauthorized access to computer networks is illegal. 
+                    Always obtain written permission before performing security audits. This tool is a simulation for academic demonstration.
+                </p>
+                <p class="footer-credit">Information & Network Security — Mini Project</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
